@@ -12,7 +12,10 @@ app.use(express.json());
 app.use(morgan('dev'));
 
 // Routes
-// app.use('/api/v1', routes);
+const authRoutes = require('./routes/authRoutes');
+
+// Routes
+app.use('/api/auth', authRoutes);
 
 // Error Handling
 app.use((err, req, res, next) => {
